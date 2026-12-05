@@ -18,7 +18,7 @@ Agent added Fares to the title and team slides, split roles, and changed "I" to 
 **Prompt 3.** "what does the last slide mean" / "change it tosomethign esle"
 Agent explained the slide, then replaced it with a one slide recap.
 
-**What we kept / changed:** [WRITE: e.g. what you changed on the slides yourselves, what the professor said when approving]
+**What we kept / changed:** We kept the slides the agent made. The professor approved the proposal in class on October 22.
 
 ---
 
@@ -44,7 +44,7 @@ Agent explained the slide, then replaced it with a one slide recap.
 
 **Prompt 5.** We ran it on a MacBook and pasted the terminal output. XGBoost crashed on import because the Mac was missing the OpenMP library (`libomp.dylib`). The agent replaced XGBoost with scikit-learn's `HistGradientBoostingClassifier` (same histogram boosting method, no system library needed), so the grader can run it with `pip install` only. We also had to install Python 3.13 because the Mac's built in Python was 3.9.
 
-**What we kept / what we fixed by hand:** [WRITE IN YOUR OWN WORDS after running it: anything that broke on your laptop and how you fixed it, settings you changed, parts you rewrote, things you checked by hand]
+**What we kept / what we fixed by hand:** The hardest part for us was getting used to Terminal. Our Mac only had Python 3.9, so we installed Python 3.13. XGBoost crashed because of a missing library, so we switched to scikit-learn's gradient boosting. Yahoo had no data for AES and TECH, so we excluded them. We ran both the quick and full versions ourselves in Terminal.
 
 ---
 
@@ -52,7 +52,9 @@ Agent explained the slide, then replaced it with a one slide recap.
 We linked the chat to our Mac through the Claude desktop app. The agent deleted the outdated copies of the project in Downloads and unzipped the fixed version. We ran `python run_all.py --quick` and `python run_all.py` ourselves in Terminal (the agent's own shell could not reach Yahoo Finance). Yahoo returned no data for AES and TECH, so the agent added them to an exclusion list in `src/download_data.py` so a rerun uses the same 501 stocks. It then read our results and built the final slides in `slides/`, and filled the numbers and facts into the README.
 
 ---
+**Prompts 9 onward.** We asked the agent to help us upload to GitHub and to write the README paragraphs. It walked us through creating the public repo and uploading the files, but it would not write the "own words" sections, since the assignment requires our own writing. It gave examples from unrelated projects, and it checked our drafts for factual accuracy against the results files.
 
+---
 ## What we learned about working with an AI coding agent
 
-[WRITE IN YOUR OWN WORDS, a few sentences. Same idea as the report section, can be shorter.]
+The agent was most helpful at explaining each step, which made Terminal and GitHub much easier to learn. We still had to run everything on our own Mac, since the agent could not reach Yahoo Finance, and fix setup problems that only showed up on our machine.
