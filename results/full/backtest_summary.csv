@@ -1,0 +1,15 @@
+strategy,total_return,annual_return,annual_volatility,sharpe_ratio,max_drawdown,weeks_beating_spy
+SPY (buy and hold),2.5653,0.124,0.1629,0.8009,-0.3212,
+"All stocks, equal weight",3.7743,0.1546,0.1752,0.9103,-0.3639,
+"momentum_rule: top 10%, after costs",9.0627,0.2366,0.2416,1.0022,-0.3594,0.5712
+"momentum_rule: top 10%, before costs",10.6761,0.2536,0.2416,1.0591,-0.3587,0.573
+"momentum_rule: top minus bottom 10%, before costs",0.0713,0.0064,0.2676,0.1599,-0.4757,
+"logistic: top 10%, after costs",3.512,0.1486,0.2264,0.7267,-0.3822,0.5036
+"logistic: top 10%, before costs",6.6005,0.2051,0.2263,0.9393,-0.3794,0.5383
+"logistic: top minus bottom 10%, before costs",0.1183,0.0103,0.2087,0.1548,-0.5065,
+"random_forest: top 10%, after costs",5.6309,0.19,0.2649,0.7913,-0.5341,0.5128
+"random_forest: top 10%, before costs",10.5976,0.2528,0.2647,0.9867,-0.5316,0.5493
+"random_forest: top minus bottom 10%, before costs",2.6182,0.1255,0.2469,0.6027,-0.3822,
+"gradient_boosting: top 10%, after costs",4.1347,0.1624,0.2413,0.7446,-0.4578,0.5146
+"gradient_boosting: top 10%, before costs",10.3308,0.2501,0.2411,1.0479,-0.4497,0.5712
+"gradient_boosting: top minus bottom 10%, before costs",1.768,0.0982,0.2266,0.5264,-0.3424,

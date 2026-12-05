@@ -1,0 +1,6 @@
+model,auc_pooled,auc_within_date_mean,accuracy,log_loss
+momentum_rule,0.5177,0.5199,,
+logistic,0.5033,0.5037,0.5056,0.6937
+random_forest,0.5125,0.5124,0.5137,0.6935
+gradient_boosting,0.5121,0.5078,0.5093,0.7003
+always_majority_class,0.5,0.5,0.511,0.6929

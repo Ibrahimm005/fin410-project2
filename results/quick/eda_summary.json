@@ -1,0 +1,12 @@
+{
+  "daily_price_rows": 237866,
+  "stocks_downloaded": 59,
+  "model_rows": 44529,
+  "stocks_in_model_data": 59,
+  "rebalance_dates": 799,
+  "first_rebalance": "2011-01-06",
+  "last_rebalance": "2026-11-18",
+  "share_beating_spy": 0.5028,
+  "median_5d_excess_return": 0.00015,
+  "missing_close_share": 0.0
+}

@@ -1,0 +1,15 @@
+feature,mean_rank_correlation_with_next_5d_excess_return
+rank_mom_12_1,0.01936
+rank_mom_252,0.01627
+rank_mom_5,-0.01524
+rank_rsi_14,-0.01105
+rank_dist_ma50,-0.01093
+rank_vol_63,0.01076
+rank_mom_126,0.01024
+rank_mom_21,-0.00955
+rank_beta_63,0.00933
+rank_mom_63,-0.00703
+rank_drawdown_252,-0.0065
+rank_dist_ma200,0.00585
+rank_volume_ratio,-0.00559
+rank_vol_21,0.00479
