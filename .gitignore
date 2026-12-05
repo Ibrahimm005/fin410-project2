@@ -1,0 +1,8 @@
+# Yahoo Finance data is downloaded by run_all.py and not redistributed
+data/raw/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
