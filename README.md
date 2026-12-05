@@ -11,7 +11,7 @@ FIN 410, Fall 2026, Project 2
 
 ## The problem
 
-[WRITE IN YOUR OWN WORDS, 1 short paragraph: the question, why a small edge matters, why it is hard (markets are close to efficient), and that a coin flip (50%) is the baseline.]
+We want to know if machine learning can pick which S&P 500 stocks will do better than the market (SPY) over the next 5 trading days. Even a small edge matters, because a strategy that trades every week repeats that edge many times a year, and the gains add up. The problem is hard because markets are close to efficient: most public information is already in the price, so future returns look a lot like random noise. Our baseline is a coin flip. If a model can't do better than 50% at telling winners from losers, it has no real skill.
 
 ## The dataset
 
@@ -28,15 +28,9 @@ We use Yahoo's split-adjusted `Close` (not `Adj Close`). Its returns do not chan
 
 ## Approach
 
-[WRITE IN YOUR OWN WORDS, 1 to 2 paragraphs. The facts to cover:]
-- Target: `y = 1` if the stock's 5 day return beats SPY's 5 day return, else 0.
-- One row per stock every 5th trading day, so the 5 day targets never overlap.
-- 21 features: 14 stock features turned into percentile ranks across all stocks that day (momentum over 1 week to 12 months, 12 minus 1 month momentum, volatility, RSI, distance from 50 and 200 day averages, volume spike, drawdown from 1 year high, beta), plus 7 market features (SPY trend and volatility, VIX level and change, 10 year yield level and change).
-- Models: a simple momentum rule with no training (baseline), logistic regression, random forest, gradient boosting (scikit-learn `HistGradientBoostingClassifier`, the same method as XGBoost's histogram mode). We planned XGBoost, but on a Mac it needs an extra system library (libomp), so we used scikit-learn's version to keep the project runnable on any machine with `pip install` only.
-- Gradient boosting depth and learning rate picked once on 2015 (validation year, before any test year), see `results/full/gb_tuning.csv`.
-- Walk-forward testing: for each year 2016 to 2026, train only on earlier years, then predict that year. The last week before each test year is left out of training so no target overlaps the test period.
-- Backtest: each week buy the top 10% of stocks by model score, equal weight, hold 5 days, pay 10 bps per side on the part of the portfolio that changes. Compare with SPY.
-- SHAP values to see which features drive the gradient boosting model.
+For each stock we set the target to 1 if its 5 day return beat SPY's 5 day return, and 0 if it did not. We take one row per stock every 5th trading day so that no two targets overlap in time. Each row has 21 features. 14 of them describe the stock: momentum from 1 week to 12 months, 12 minus 1 month momentum, volatility, RSI, distance from the 50 and 200 day averages, volume spike, drawdown from the 1 year high, and beta. We turn each of these into a percentile rank across all stocks on that day. The other 7 describe the market as a whole: SPY trend and volatility, VIX level and change, and the 10 year Treasury yield level and change.
+
+We compare four models. The first is a simple momentum rule with no training, which serves as our baseline. The other three are logistic regression, random forest, and gradient boosting. For gradient boosting we used scikit learn's HistGradientBoostingClassifier instead of XGBoost, since XGBoost needs an extra system library on a Mac and we wanted the project to run anywhere with just pip install. We tuned its depth and learning rate once on 2015, before any test year. We then test with a walk forward method: for each year from 2016 to 2026, the model trains only on earlier years and then predicts that year. We leave out the last week before each test year so that no training target overlaps the test period. To see if the scores make money, each week we buy the top 10% of stocks by model score in equal weights, hold them for 5 days, pay 10 bps per side on the part of the portfolio that changes, and compare the result to SPY. Last, we use SHAP values to see which features drive the gradient boosting model.
 
 ## Results
 
@@ -53,7 +47,7 @@ Test period 2016 to 2026 (full run). Backtest: top 10% of stocks by score, rebal
 
 Always predicting the majority class gives accuracy 0.501. AUC by year is in `results/full/auc_by_year.csv`, before and after cost returns in `results/full/backtest_summary.csv`, and all tables in `results/full/summary.md`. Figures are in `results/full/figures/`.
 
-[WRITE IN YOUR OWN WORDS, 3 to 5 sentences: did we beat 0.55 AUC, did any strategy beat SPY after costs, which features mattered.]
+No model got close to our 0.55 AUC goal. The best was random forest at 0.514, and logistic regression at 0.504 was barely better than a coin flip. After costs, every model's annual return beat SPY's 12.4%, but only the momentum rule also had a higher Sharpe ratio (1.00 vs 0.80). The ML models took on much bigger drawdowns, as deep as 53.4% for random forest. Much of their extra return also comes from equal weighting, since simply holding all stocks in equal weight earned 15.5%. SHAP shows the gradient boosting model leaned mostly on market features: the 10 year yield level was by far the top feature, followed by the yield change, SPY momentum, and VIX change. The first stock specific feature on the list was 12 month momentum. Market features are the same for every stock on a given day, so they can't help pick one stock over another, and that is likely a big reason the models struggled to rank stocks.
 
 ## How to reproduce
 
@@ -98,4 +92,4 @@ slides/                  proposal and final presentation slides
 
 ## Limitations
 
-[WRITE IN YOUR OWN WORDS. Points to cover: survivorship bias (today's S&P 500 members only), price return without dividends, trading at the signal day's close, the 10 bps cost assumption.]
+Our results have a few weak spots. The biggest is survivorship bias: we only used stocks that are in the S&P 500 today. These are companies that survived and grew over the period, while firms that shrank, went bankrupt, or got dropped from the index are missing. This likely makes our backtest returns look better than they would have been in real time, especially for the equal weight and momentum strategies. Second, we used price returns without dividends for both the stocks and SPY. This understates total returns, and it slightly hurts high dividend stocks when we compare them to SPY. Third, the backtest assumes we trade at the same day's close that we use to build the signal. In real life we would only know that close after the market shuts, so the earliest realistic trade would be the next day's open, and the results could be worse. Last, we assumed a flat cost of 10 bps per side. That is fair for large, liquid stocks in normal markets, but it ignores wider spreads in volatile periods and price impact on bigger trades. Our strategies rebalance every week, so higher real costs would cut into their returns quickly.
