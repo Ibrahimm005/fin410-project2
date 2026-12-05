@@ -4,8 +4,8 @@
 FIN 410, Fall 2026, Project 2
 
 **Team**
-- Ibrahim Rawashdeh ([UCID]@njit.edu): data pipeline, feature engineering, backtest
-- Fares Daraghmeh ([UCID]@njit.edu): models, tuning, evaluation, SHAP
+- Ibrahim Rawashdeh (ior@njit.edu): data pipeline, feature engineering, backtest
+- Fares Daraghmeh (fwd5@njit.edu): models, tuning, evaluation, SHAP
 
 ---
 
