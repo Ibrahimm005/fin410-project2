@@ -28,13 +28,13 @@ We use Yahoo's split-adjusted `Close` (not `Adj Close`). Its returns do not chan
 
 ## Approach
 
-For each stock we set the target to 1 if its 5 day return beat SPY's 5 day return, and 0 if it did not. We take one row per stock every 5th trading day so that no two targets overlap in time. Each row has 21 features. 14 of them describe the stock: momentum from 1 week to 12 months, 12 minus 1 month momentum, volatility, RSI, distance from the 50 and 200 day averages, volume spike, drawdown from the 1 year high, and beta. We turn each of these into a percentile rank across all stocks on that day. The other 7 describe the market as a whole: SPY trend and volatility, VIX level and change, and the 10 year Treasury yield level and change.
+For each stock, we set the target to 1 if its 5-day return beat SPY's 5-day return, and 0 if it didn't. We took one row per stock every 5th trading day so that no two targets would overlap in time. Each row has 21 features. 14 of them describe the stock: momentum from 1 week to 12 months, 12-month minus 1-month momentum, volatility, RSI, distance from the 50- and 200-day averages, volume spike, drawdown from the 1-year high, and beta. We turn each of these into a percentile rank across all stocks on that day. The other 7 describe the market as a whole: SPY trend and volatility, VIX level and change, and the 10-year Treasury yield level and change.
 
-We compare four models. The first is a simple momentum rule with no training, which serves as our baseline. The other three are logistic regression, random forest, and gradient boosting. For gradient boosting we used scikit learn's HistGradientBoostingClassifier instead of XGBoost, since XGBoost needs an extra system library on a Mac and we wanted the project to run anywhere with just pip install. We tuned its depth and learning rate once on 2015, before any test year. We then test with a walk forward method: for each year from 2016 to 2026, the model trains only on earlier years and then predicts that year. We leave out the last week before each test year so that no training target overlaps the test period. To see if the scores make money, each week we buy the top 10% of stocks by model score in equal weights, hold them for 5 days, pay 10 bps per side on the part of the portfolio that changes, and compare the result to SPY. Last, we use SHAP values to see which features drive the gradient boosting model.
+We compared four models. The first is a simple momentum rule with no training, which is as our baseline. The other three are logistic regression, random forest, and gradient boosting. For gradient boosting, we used scikit-learn's HistGradientBoostingClassifier instead of XGBoost, since XGBoost needs an extra system library on a Mac and we wanted the project to run anywhere with just pip install. We tuned its depth and learning rate once on 2015, before any test year. We then test with a walk-forward method: for each year from 2016 to 2026, the model trains only on earlier years and then predicts that year. We leave out the last week before each test year so that no training target overlaps the test period. To see if the scores make money, each week we buy the top 10% of stocks by model score in equal weights, hold them for 5 days, pay 10 bps per side on the part of the portfolio that changes, and compare the result to SPY. Last, we use SHAP values to see which features drive the gradient boosting model.
 
 ## Results
 
-Test period 2016 to 2026 (full run). Backtest: top 10% of stocks by score, rebalanced weekly, after 10 bps per side.
+Test period: 2016 to 2026 (full run). Backtest: top 10% of stocks by score, rebalanced weekly, after 10 bps per side.
 
 | Model | AUC | Accuracy | Annual return after costs | Sharpe | Max drawdown |
 |---|---|---|---|---|---|
@@ -45,13 +45,13 @@ Test period 2016 to 2026 (full run). Backtest: top 10% of stocks by score, rebal
 | Random forest | 0.514 | 0.513 | 19.0% | 0.79 | -53.4% |
 | Gradient boosting | 0.510 | 0.506 | 16.2% | 0.74 | -45.8% |
 
-Always predicting the majority class gives accuracy 0.501. AUC by year is in `results/full/auc_by_year.csv`, before and after cost returns in `results/full/backtest_summary.csv`, and all tables in `results/full/summary.md`. Figures are in `results/full/figures/`.
+Always predicting the majority class yields an accuracy of 0.501. AUC by year is in `results/full/auc_by_year.csv`, before and after cost returns in `results/full/backtest_summary.csv`, and all tables are in `results/full/summary.md`. Figures are in `results/full/figures/`.
 
-No model got close to our 0.55 AUC goal. The best was random forest at 0.514, and logistic regression at 0.504 was barely better than a coin flip. After costs, every model's annual return beat SPY's 12.4%, but only the momentum rule also had a higher Sharpe ratio (1.00 vs 0.80). The ML models took on much bigger drawdowns, as deep as 53.4% for random forest. Much of their extra return also comes from equal weighting, since simply holding all stocks in equal weight earned 15.5%. SHAP shows the gradient boosting model leaned mostly on market features: the 10 year yield level was by far the top feature, followed by the yield change, SPY momentum, and VIX change. The first stock specific feature on the list was 12 month momentum. Market features are the same for every stock on a given day, so they can't help pick one stock over another, and that is likely a big reason the models struggled to rank stocks.
+No model got close to our 0.55 AUC goal. The best was random forest at 0.514, and logistic regression at 0.504 was barely better than a coin flip. After costs, every model's annual return beat SPY's 12.4%, but only the momentum rule also had a higher Sharpe ratio (1.00 vs 0.80). The ML models took on much bigger drawdowns, as deep as 53.4% for random forest. A lot of the extra return also comes from equal weighting, since simply holding all stocks equally weighted earned 15.5%. SHAP shows the gradient boosting model leaned mostly on market features: the 10-year yield level was by far the top feature, followed by the yield change, SPY momentum, and VIX change. The first stock-specific feature on the list was 12-month momentum. Market features are the same for every stock on a given day, so they can't help pick one stock over another, which likely explains why the models struggled to rank stocks.
 
 ## How to reproduce
 
-Tested with Python 3.13.17 on macOS (Apple silicon) and Python 3.13 on Linux. Python 3.11 or newer should work. No API keys are needed.
+Tested with Python 3.13.17 on macOS (Apple Silicon) and Python 3.13 on Linux. Python 3.11 or newer should work. No API keys are needed.
 
 ```bash
 git clone https://github.com/Ibrahimm005/fin410-project2.git
