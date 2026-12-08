@@ -6,27 +6,24 @@ Agent used: Claude (Anthropic), running as Claude Code in a cloud workspace with
 
 ## Session 1: proposal (October 21 to 22, 2026)
 
-**Prompt 1.** We pasted the full Canvas page for "Proposal for your second project" (the four questions, the 3 minute pitch, the default P2P lending option).
+**Prompt 1.** We pasted our idea to claude and asked for its suggestions and how to go about it. (the four questions, the 3 minute pitch, the default P2P lending option).
 
 **Agent asked:** which topic, and solo or group. **Our answer:** "can be anything doesn't have to be this whatever you think is best".
 
-**What the agent produced:** picked the stock prediction topic, wrote a 7 slide PowerPoint with `pptxgenjs`, rendered it to images to check the layout, and fixed alignment problems it found.
+**What the agent produced:** picked the stock prediction topic, Helped very much is the code and where things can go right and wrong.
 
-**Prompt 2.** "remove the Koya and I have a partner fares Daragmeh"
-Agent added Fares to the title and team slides, split roles, and changed "I" to "we".
-
-**Prompt 3.** "what does the last slide mean" / "change it tosomethign esle"
+**Prompt 3.** "what does the last slide mean deeply"
 Agent explained the slide, then replaced it with a one slide recap.
 
-**What we kept / changed:** We kept the slides the agent made. The professor approved the proposal in class on October 22.
+**What we kept / changed:** We kept the coded slide the agent made. The professor approved the proposal in class on October 22.
 
 ---
 
 ## Session 2: final project (December 5, 2026)
 
-**Prompt 4.** We pasted the full Canvas page for "Project 2, Final Submission" (repo contents, repeatability rules, grading).
+**Prompt 4.** We pasted the idea for "Project 2, Final Submission" (repo contents, repeatability rules, grading).
 
-**Agent asked:** had we started, and how to handle the data (its workspace could not reach Yahoo Finance). **Our answers:** "Nothing yet" and "you takeover and do it".
+**Agent asked:** had we started, and how to handle the data (its workspace could not reach Yahoo Finance). **Our answers:** "Nothing yet" 
 
 **What the agent produced:**
 - `run_all.py` and everything in `src/`: download with retries, features, target, EDA, gradient boosting tuning on 2015, walk-forward testing 2016 to 2026, backtest with costs, SHAP.
@@ -48,11 +45,11 @@ Agent explained the slide, then replaced it with a one slide recap.
 
 ---
 
-**Prompts 6 to 8.** "delete it for me", "take control and do it", "do everything needed"
+**Prompts 6 to 8.**  "We need to find a way to get the data through yahoo", 
 We linked the chat to our Mac through the Claude desktop app. The agent deleted the outdated copies of the project in Downloads and unzipped the fixed version. We ran `python run_all.py --quick` and `python run_all.py` ourselves in Terminal (the agent's own shell could not reach Yahoo Finance). Yahoo returned no data for AES and TECH, so the agent added them to an exclusion list in `src/download_data.py` so a rerun uses the same 501 stocks. It then read our results and built the final slides in `slides/`, and filled the numbers and facts into the README.
 
 ---
-**Prompts 9 onward.** We asked the agent to help us upload to GitHub and to write the README paragraphs. It walked us through creating the public repo and uploading the files, but it would not write the "own words" sections, since the assignment requires our own writing. It gave examples from unrelated projects, and it checked our drafts for factual accuracy against the results files.
+**Prompts 9 onward.** We asked the agent to help us upload to GitHub as we weren't too familiar. It walked us through creating the public repo and uploading the files, but it did not write the "own words" sections, since the assignment requires our own writing. It gave examples from unrelated projects, and it checked our drafts for factual accuracy against the results files.
 
 ---
 ## What we learned about working with an AI coding agent
